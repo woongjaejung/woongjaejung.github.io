@@ -15,6 +15,8 @@ function button(group, label, onActivate) {
 
 /* ---------- projects (genes) ---------- */
 function renderGenes() {
+  const popup = document.getElementById("popup");
+  if (popup) { popup._returnTo = null; closePopup(); } // its trigger node is about to be replaced
   const svg = document.getElementById("genes");
   svg.replaceChildren();
   const repos = state.repos;
@@ -53,6 +55,7 @@ function renderGenes() {
     const { shown, hidden } = capGenes(chr.genes, state.content.featured_repos);
     if (hidden.length > 0) {
       const more = svgEl("g", { class: "genemore" });
+      more.appendChild(svgEl("rect", { class: "hit", x: TL - 104, y: y + 9, width: 96, height: 20, rx: 4 }));
       more.appendChild(text({ x: TL - 12, y: y + 22, "text-anchor": "end", class: "genemore" }, t("projects_more", { n: hidden.length })));
       button(more, t("projects_more_title", { chr: chr.name, n: hidden.length }), (e) => openMoreList(hidden, chr.name, e));
       svg.appendChild(more);
@@ -94,8 +97,10 @@ function popupHeader(p, title, dot) {
 function showPopup(p, e, close) {
   p.hidden = false;
   const px = Math.min(Math.max(8, (e.clientX ?? 200) - 20), innerWidth - 372);
-  const py = Math.min((e.clientY ?? 200) + 14, innerHeight - 320);
-  p.style.left = `${px}px`; p.style.top = `${py}px`;
+  p.style.left = `${px}px`;
+  const h = p.offsetHeight;
+  const py = Math.max(8, Math.min((e.clientY ?? 200) + 14, innerHeight - h - 12));
+  p.style.top = `${py}px`;
   p._returnTo = e.currentTarget;
   close.focus();
 }

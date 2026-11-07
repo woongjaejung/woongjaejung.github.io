@@ -193,6 +193,7 @@ export function groupByChromosome(repos, overrides = {}) {
 
 export const GENES_PER_ROW = 6;
 
+/** Assumes `genes` is sorted by pushed_at descending; featured names not in this row are silently ignored. */
 export function capGenes(genes, featured = [], max = GENES_PER_ROW) {
   if (genes.length <= max) return { shown: [...genes], hidden: [] };
   const feat = Array.isArray(featured) ? featured : [];

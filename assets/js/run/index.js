@@ -64,7 +64,7 @@ function renderFlowcell() {
   document.getElementById("flowcell-note").textContent = t("run_flowcell_note");
   if (!state.repos) { document.getElementById("flowcell-title").textContent = t("run_flowcell"); fc.replaceChildren(el("p", "fallback", t("projects_fallback"))); return; }
   const { lanes, hiddenCount } = laneGenes();
-  document.getElementById("flowcell-title").textContent = `${t("run_flowcell")} · ${lanes.length} ${t("unit_lanes")}`;
+  document.getElementById("flowcell-title").textContent = `${t("run_flowcell")} · ${genes().length} ${t("unit_lanes")}`;
   const cards = lanes.map((g, i) => {
     const lane = el("a", "lane"); lane.href = g.html_url; lane.target = "_blank"; lane.rel = "noopener";
     const canvas = el("canvas"); lane.appendChild(canvas);

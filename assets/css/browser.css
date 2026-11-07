@@ -67,7 +67,9 @@ h1{font-family:var(--disp);font-size:clamp(34px,4.6vw,54px);line-height:1.02;let
 .gene:hover .exon{filter:brightness(1.08)}
 .gene:hover .genelbl{text-decoration:underline}
 .genemore{font-family:var(--mono);font-size:11px;fill:var(--muted);cursor:pointer}
-.genemore:hover{fill:var(--ink);text-decoration:underline}
+.genemore:hover,.genemore:hover text{fill:var(--ink);text-decoration:underline}
+.genemore .hit{fill:transparent}
+.genemore:focus-visible .hit,.genemore:hover .hit{fill:rgba(47,111,216,.1)}
 .genemore:focus-visible{outline:none}
 .genemore:focus-visible text{fill:var(--ink);text-decoration:underline}
 .gene .hit{fill:transparent}
