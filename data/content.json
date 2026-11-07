@@ -109,7 +109,13 @@
     "woongjaejung",
     "fieldrag"
   ],
-  "featured_repos": [],
+  "featured_repos": [
+    "claudex5-engineering-harness",
+    "serviceflow",
+    "squad-multi-agent",
+    "opspilot-enterprise-agent",
+    "fieldrag-v3"
+  ],
   "repo_overrides": {
     "clinical-genomics-emr-bridge": {
       "description_ko": "임상 유전체 리포트–EMR 연동 케이스 스터디 — 승인 게이팅, PHI 안전 드리프트 감지, 적대적 안전성 리뷰 (정제된 포트폴리오)"
