@@ -51,6 +51,9 @@ body.rm { margin: 0; background: var(--rm-bg); color: var(--rm-text); font-famil
 .lane .ln { position: relative; font-family: var(--mono); font-size: 10.5px; color: var(--rm-muted); display: flex; justify-content: space-between; }
 .lane .nm { position: relative; font-family: var(--mono); font-size: 12px; color: var(--rm-text); margin-top: 34px; overflow-wrap: anywhere; }
 .lane .idx { position: relative; font-family: var(--mono); font-size: 10.5px; color: var(--rm-teal); margin-top: 2px; }
+.lane.more { display: flex; align-items: center; justify-content: center; text-align: center; border-style: dashed; }
+.lane.more .nm { margin-top: 0; color: var(--rm-muted); }
+.lane.more:hover .nm { color: var(--rm-text); }
 
 .heat { width: 100%; display: block; min-width: 480px; }
 .heat text { font-family: var(--mono); font-size: 10.5px; fill: var(--rm-muted); }

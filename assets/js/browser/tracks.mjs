@@ -1,4 +1,4 @@
-import { groupByChromosome, layoutGenes, parsePeriod, timelineScale, truncateToWidth, repoDescription, normalizePdb } from "../logic.mjs";
+import { groupByChromosome, capGenes, layoutGenes, parsePeriod, timelineScale, truncateToWidth, repoDescription, normalizePdb } from "../logic.mjs";
 import { state, t, pk, el } from "../shell.mjs";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -50,8 +50,15 @@ function renderGenes() {
     const y = top + ri * rowH + 26;
     svg.appendChild(text({ x: TL - 12, y: y + 4, class: "rowlbl", "text-anchor": "end" }, chr.name));
     svg.appendChild(svgEl("line", { x1: TL, x2: TR, y1: y, y2: y, stroke: "var(--rule-soft)" }));
-    const layout = layoutGenes(chr.genes);
-    chr.genes.forEach((g, gi) => {
+    const { shown, hidden } = capGenes(chr.genes, state.content.featured_repos);
+    if (hidden.length > 0) {
+      const more = svgEl("g", { class: "genemore" });
+      more.appendChild(text({ x: TL - 12, y: y + 22, "text-anchor": "end", class: "genemore" }, t("projects_more", { n: hidden.length })));
+      button(more, t("projects_more_title", { chr: chr.name, n: hidden.length }), (e) => openMoreList(hidden, chr.name, e));
+      svg.appendChild(more);
+    }
+    const layout = layoutGenes(shown);
+    shown.forEach((g, gi) => {
       const x0 = kb(layout[gi].x0), x1 = kb(layout[gi].x1), col = COLOR[g.colorKey];
       const grp = svgEl("g", { class: "gene" });
       grp.appendChild(svgEl("rect", { class: "hit", x: x0 - 6, y: y - 16, width: x1 - x0 + 12, height: 44, rx: 4 }));
@@ -76,14 +83,41 @@ function renderGenes() {
   });
 }
 
-function openPopup(g, chrName, e) {
-  const p = document.getElementById("popup");
-  p.replaceChildren();
+function popupHeader(p, title, dot) {
   const head = el("header");
-  const dot = el("i"); dot.style.cssText = `width:10px;height:10px;border-radius:2px;background:${COLOR[g.colorKey]}`;
   const close = el("button", "x", "×"); close.type = "button"; close.setAttribute("aria-label", t("structure_close"));
   close.addEventListener("click", closePopup);
-  head.append(dot, el("b", null, g.name), close);
+  head.append(...(dot ? [dot] : []), el("b", null, title), close);
+  p.replaceChildren();
+  return { head, close };
+}
+function showPopup(p, e, close) {
+  p.hidden = false;
+  const px = Math.min(Math.max(8, (e.clientX ?? 200) - 20), innerWidth - 372);
+  const py = Math.min((e.clientY ?? 200) + 14, innerHeight - 320);
+  p.style.left = `${px}px`; p.style.top = `${py}px`;
+  p._returnTo = e.currentTarget;
+  close.focus();
+}
+
+function openMoreList(hidden, chrName, e) {
+  const p = document.getElementById("popup");
+  const { head, close } = popupHeader(p, t("projects_more_title", { chr: chrName, n: hidden.length }));
+  const ul = el("ul", "morelist");
+  hidden.forEach((g) => {
+    const li = el("li");
+    const a = el("a", null, g.name); a.href = g.html_url; a.target = "_blank"; a.rel = "noopener";
+    li.append(a, el("span", "ml", g.language || "—"), el("p", null, repoDescription(g, state.content.repo_overrides, state.lang)));
+    ul.appendChild(li);
+  });
+  p.append(head, ul);
+  showPopup(p, e, close);
+}
+
+function openPopup(g, chrName, e) {
+  const p = document.getElementById("popup");
+  const dot = el("i"); dot.style.cssText = `width:10px;height:10px;border-radius:2px;background:${COLOR[g.colorKey]}`;
+  const { head, close } = popupHeader(p, g.name, dot);
   const dl = el("dl");
   const row = (k, v) => { dl.appendChild(el("dt", null, k)); const dd = el("dd"); if (typeof v === "string") dd.textContent = v; else dd.appendChild(v); dl.appendChild(dd); };
   const tags = (items) => { const d = el("div", "tags"); items.forEach((x) => d.appendChild(el("span", null, x))); return d; };
@@ -97,12 +131,7 @@ function openPopup(g, chrName, e) {
   const a = el("a", null, t("popup_open_github")); a.href = g.html_url; a.target = "_blank"; a.rel = "noopener";
   foot.appendChild(a);
   p.append(head, dl, foot);
-  p.hidden = false;
-  const px = Math.min(Math.max(8, (e.clientX ?? 200) - 20), innerWidth - 372);
-  const py = Math.min((e.clientY ?? 200) + 14, innerHeight - 320);
-  p.style.left = `${px}px`; p.style.top = `${py}px`;
-  p._returnTo = e.currentTarget;
-  close.focus();
+  showPopup(p, e, close);
 }
 function closePopup() {
   const p = document.getElementById("popup");
@@ -222,4 +251,4 @@ export function renderTracks({ onPeak }) {
 }
 
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePopup(); });
-document.addEventListener("click", (e) => { const p = document.getElementById("popup"); if (!p.hidden && !p.contains(e.target) && !e.target.closest(".gene")) closePopup(); });
+document.addEventListener("click", (e) => { const p = document.getElementById("popup"); if (!p.hidden && !p.contains(e.target) && !e.target.closest(".gene, .genemore")) closePopup(); });

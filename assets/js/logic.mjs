@@ -191,6 +191,24 @@ export function groupByChromosome(repos, overrides = {}) {
     .filter((g) => g.genes.length > 0);
 }
 
+export const GENES_PER_ROW = 6;
+
+export function capGenes(genes, featured = [], max = GENES_PER_ROW) {
+  if (genes.length <= max) return { shown: [...genes], hidden: [] };
+  const feat = Array.isArray(featured) ? featured : [];
+  const byName = new Map(genes.map((g) => [g.name, g]));
+  const picked = new Set();
+  for (const name of feat) {
+    if (picked.size >= max) break;
+    if (byName.has(name)) picked.add(byName.get(name));
+  }
+  for (const g of genes) {
+    if (picked.size >= max) break;
+    picked.add(g);
+  }
+  return { shown: genes.filter((g) => picked.has(g)), hidden: genes.filter((g) => !picked.has(g)) };
+}
+
 function ymToDate(text, day = "01") {
   const m = /^(\d{4})\.(\d{2})$/.exec(String(text || "").trim());
   return m ? `${m[1]}-${m[2]}-${day}` : null;

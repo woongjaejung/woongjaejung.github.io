@@ -109,6 +109,7 @@
     "woongjaejung",
     "fieldrag"
   ],
+  "featured_repos": [],
   "repo_overrides": {
     "clinical-genomics-emr-bridge": {
       "description_ko": "임상 유전체 리포트–EMR 연동 케이스 스터디 — 승인 게이팅, PHI 안전 드리프트 감지, 적대적 안전성 리뷰 (정제된 포트폴리오)"
@@ -288,6 +289,14 @@
       "en": "Exons = feature groups named in the repo description. Click a gene for details.",
       "ko": "엑손 = 저장소 설명에 적힌 기능 단위. 유전자를 클릭하면 상세가 열립니다."
     },
+    "projects_more": {
+      "en": "+{n} more",
+      "ko": "+{n}개 더"
+    },
+    "projects_more_title": {
+      "en": "{chr} · {n} more",
+      "ko": "{chr} · {n}개 더"
+    },
     "experience_track_meta": {
       "en": "coverage track · {t0}–{t1} · {n} regions",
       "ko": "커버리지 트랙 · {t0}–{t1} · 구간 {n}개"
@@ -387,6 +396,10 @@
     "run_flowcell_note": {
       "en": "density = description length",
       "ko": "밀도 = 설명 길이"
+    },
+    "run_flowcell_more": {
+      "en": "+{n} more in the sample sheet",
+      "ko": "샘플 시트에서 {n}개 더 보기"
     },
     "run_heat": {
       "en": "Intensity by cycle",

@@ -24,6 +24,7 @@ The last view you opened is remembered in this browser. `index.html?view=browser
 | To do this | Edit this |
 |---|---|
 | Hide a repo from the page | Add its name to `exclude_repos` |
+| Always show a repo in the genome browser / run monitor | Add its name to `featured_repos` (each chromosome row shows at most 6 repos: featured first, then most recently pushed; the rest go under "+N more") |
 | Korean description for a repo | Add `repo_overrides.<repo-name>.description_ko` |
 | Add work experience | Append to `experience`: `{ "period": "2024 –", "title": {"en", "ko"}, "org": {"en", "ko"}, "summary": {"en", "ko"} }` |
 | Add a publication | Append to `publications`: `{ "year": "2025", "title": "…", "venue": "…", "authors": "…", "link": "https://…" }` |

@@ -1,5 +1,5 @@
 import { boot, state, t, pk, el, onLang, showLoadError } from "../shell.mjs";
-import { groupByChromosome, normalizeTimeline, careerYears, runId, buildRunLog, repoDescription } from "../logic.mjs";
+import { groupByChromosome, capGenes, normalizeTimeline, careerYears, runId, buildRunLog, repoDescription } from "../logic.mjs";
 
 const logLabels = () => ({ pre: t("log_pre"), started: t("log_started"), lane: t("log_lane"), index: t("log_index"), peak: t("log_peak"), first: t("log_first"), qc: t("log_qc"), cluster: t("log_cluster"), pushed: t("log_pushed") });
 
@@ -9,6 +9,17 @@ const HEX = { C: "#2f6fd8", G: "#e39b1f", T: "#d24b4b", A: "#2f9c5c", N: "#9aa3a
 const HEAT = ["#111a22", "#173a45", "#1e6a6a", "#2d9a91", "#4fb8b1", "#e2a63c"];
 
 function genes() { return state.repos ? groupByChromosome(state.repos, state.content.repo_overrides).flatMap((c) => c.genes.map((g) => ({ ...g, chr: c.name }))) : []; }
+
+function laneGenes() {
+  if (!state.repos) return { lanes: [], hiddenCount: 0 };
+  let hiddenCount = 0;
+  const lanes = groupByChromosome(state.repos, state.content.repo_overrides).flatMap((c) => {
+    const { shown, hidden } = capGenes(c.genes, state.content.featured_repos);
+    hiddenCount += hidden.length;
+    return shown.map((g) => ({ ...g, chr: c.name }));
+  });
+  return { lanes, hiddenCount };
+}
 
 function renderHeader() {
   const { profile } = state.content;
@@ -52,8 +63,9 @@ function renderFlowcell() {
   const fc = document.getElementById("flowcell");
   document.getElementById("flowcell-note").textContent = t("run_flowcell_note");
   if (!state.repos) { document.getElementById("flowcell-title").textContent = t("run_flowcell"); fc.replaceChildren(el("p", "fallback", t("projects_fallback"))); return; }
-  document.getElementById("flowcell-title").textContent = `${t("run_flowcell")} · ${genes().length} ${t("unit_lanes")}`;
-  fc.replaceChildren(...genes().map((g, i) => {
+  const { lanes, hiddenCount } = laneGenes();
+  document.getElementById("flowcell-title").textContent = `${t("run_flowcell")} · ${lanes.length} ${t("unit_lanes")}`;
+  const cards = lanes.map((g, i) => {
     const lane = el("a", "lane"); lane.href = g.html_url; lane.target = "_blank"; lane.rel = "noopener";
     const canvas = el("canvas"); lane.appendChild(canvas);
     const ln = el("div", "ln"); ln.append(el("span", null, `L${i + 1}`), el("span", null, g.chr));
@@ -64,7 +76,13 @@ function renderFlowcell() {
     const n = Math.round((g.description || "").length * 1.6);
     for (let k = 0; k < n; k++) { ctx.globalAlpha = 0.25 + rnd() * 0.6; ctx.beginPath(); ctx.arc(rnd() * w, rnd() * h, 1.1 + rnd() * 1.2, 0, 7); ctx.fill(); }
     return lane;
-  }));
+  });
+  if (hiddenCount > 0) {
+    const more = el("a", "lane more"); more.href = "#sheet";
+    more.appendChild(el("div", "nm", t("run_flowcell_more", { n: hiddenCount })));
+    cards.push(more);
+  }
+  fc.replaceChildren(...cards);
 }
 
 function renderHeat() {

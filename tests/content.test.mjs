@@ -84,3 +84,17 @@ test("every new i18n key has en and ko", () => {
     assert.equal(typeof content.i18n[k]?.ko, "string", `${k}.ko`);
   }
 });
+
+test("featured_repos는 문자열 배열이고 exclude_repos와 겹치지 않는다", () => {
+  assert.ok(Array.isArray(content.featured_repos));
+  for (const n of content.featured_repos) assert.equal(typeof n, "string");
+  const excluded = new Set(content.exclude_repos || []);
+  for (const n of content.featured_repos) assert.ok(!excluded.has(n), `${n} is excluded`);
+});
+
+test("프로젝트 접기 i18n 키에 en/ko가 있다", () => {
+  for (const k of ["projects_more", "projects_more_title", "run_flowcell_more"]) {
+    assert.equal(typeof content.i18n[k]?.en, "string", `${k}.en`);
+    assert.equal(typeof content.i18n[k]?.ko, "string", `${k}.ko`);
+  }
+});
