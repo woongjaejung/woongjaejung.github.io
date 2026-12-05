@@ -1,6 +1,15 @@
 {
-  "updated_at": "2026-12-04T12:56:02.459Z",
+  "updated_at": "2026-12-05T05:58:45.661Z",
   "repos": [
+    {
+      "name": "claudex5-engineering-harness",
+      "description": "Global, installable orchestration harness for using Claude Code and OpenAI Codex together with role-based agent routing and review gates",
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2026-12-05T00:39:32Z",
+      "html_url": "https://github.com/woongjaejung/claudex5-engineering-harness"
+    },
     {
       "name": "targetflow",
       "description": "Local evidence-backed target review workbench with human approval and an optional AI evaluation lab. English and Korean UI.",
@@ -46,15 +55,6 @@
       "stars": 0,
       "pushed_at": "2026-11-21T01:15:56Z",
       "html_url": "https://github.com/woongjaejung/dragen-cnv-plot-builder-showcase"
-    },
-    {
-      "name": "claudex5-engineering-harness",
-      "description": "Global, installable orchestration harness for using Claude Code and OpenAI Codex together with role-based agent routing and review gates",
-      "language": "Python",
-      "topics": [],
-      "stars": 0,
-      "pushed_at": "2026-11-01T11:07:51Z",
-      "html_url": "https://github.com/woongjaejung/claudex5-engineering-harness"
     },
     {
       "name": "herdr-study-kit",
