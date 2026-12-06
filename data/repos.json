@@ -1,6 +1,39 @@
 {
-  "updated_at": "2026-12-05T05:58:45.661Z",
+  "updated_at": "2026-12-06T05:47:37.123Z",
   "repos": [
+    {
+      "name": "serviceflow",
+      "description": "Synthetic customer-service workflow demo with English/Korean UI, explicit confirmation, durable processing, and cost-aware evaluation.",
+      "language": "Python",
+      "topics": [
+        "customer-service",
+        "fastapi",
+        "llm",
+        "react",
+        "typescript",
+        "workflow-automation"
+      ],
+      "stars": 0,
+      "pushed_at": "2026-12-05T16:34:39Z",
+      "html_url": "https://github.com/woongjaejung/serviceflow"
+    },
+    {
+      "name": "clinical-genomics-emr-bridge",
+      "description": "Case study: a clinical genomics report-to-EMR bridge — approval gating, PHI-safe drift detection, adversarial safety review (sanitized portfolio)",
+      "language": "JavaScript",
+      "topics": [
+        "ai-safety",
+        "clinical-genomics",
+        "drift-detection",
+        "emr",
+        "healthcare",
+        "human-in-the-loop",
+        "phi"
+      ],
+      "stars": 0,
+      "pushed_at": "2026-12-05T16:01:49Z",
+      "html_url": "https://github.com/woongjaejung/clinical-genomics-emr-bridge"
+    },
     {
       "name": "claudex5-engineering-harness",
       "description": "Global, installable orchestration harness for using Claude Code and OpenAI Codex together with role-based agent routing and review gates",
@@ -115,22 +148,6 @@
       "html_url": "https://github.com/woongjaejung/let-me-work"
     },
     {
-      "name": "serviceflow",
-      "description": "Synthetic customer-service workflow demo with English/Korean UI, explicit confirmation, durable processing, and cost-aware evaluation.",
-      "language": "Python",
-      "topics": [
-        "customer-service",
-        "fastapi",
-        "llm",
-        "react",
-        "typescript",
-        "workflow-automation"
-      ],
-      "stars": 0,
-      "pushed_at": "2026-09-09T02:15:11Z",
-      "html_url": "https://github.com/woongjaejung/serviceflow"
-    },
-    {
       "name": "squad-multi-agent",
       "description": "Test-drive new LLMs as they drop — model-agnostic chatbot + 8-role coding multi-agent team on LangChain/LangGraph via OpenRouter (currently stealth/ox-alpha)",
       "language": "Python",
@@ -189,23 +206,6 @@
       "stars": 0,
       "pushed_at": "2026-08-08T15:46:01Z",
       "html_url": "https://github.com/woongjaejung/tailterm"
-    },
-    {
-      "name": "clinical-genomics-emr-bridge",
-      "description": "Case study: a clinical genomics report-to-EMR bridge — approval gating, PHI-safe drift detection, adversarial safety review (sanitized portfolio)",
-      "language": "JavaScript",
-      "topics": [
-        "ai-safety",
-        "clinical-genomics",
-        "drift-detection",
-        "emr",
-        "healthcare",
-        "human-in-the-loop",
-        "phi"
-      ],
-      "stars": 0,
-      "pushed_at": "2026-07-28T03:29:05Z",
-      "html_url": "https://github.com/woongjaejung/clinical-genomics-emr-bridge"
     },
     {
       "name": "bclconvert_ubuntu_version",
