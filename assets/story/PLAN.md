@@ -202,3 +202,40 @@ logged to `work/gen-log.csv` (not committed).
 - Each layer ships as `-3840.webp` and a sharp-downscaled `-1920.webp`, chosen
   through `srcset` / `sizes`.
 - QA hooks: `?p=<0..1>`, `?screenshot=1`, `?reducedMotion=1`.
+
+## v2 images (2026-12-10): bioinformatics, servers, AI
+
+Feedback on v1: the plates read as mood (night lab, desk, rooftop) and the
+subject did not show. Rule for v2: every scene has a genome / server / AI symbol
+as its hero, readable within a second. Copy, scroll structure and code paths are
+unchanged; only layer bounds, the s5 copy position and the finale ink changed.
+
+Style Anchor v2:
+
+> cinematic photograph in a dark scientific computing space, deep navy and teal
+> ambient light, data rendered as glowing light in four accent colours (emerald
+> green, azure blue, amber yellow, coral red), fine film grain
+
+| Scene | Hero symbol (z-scene) | z-mid | z-near |
+|---|---|---|---|
+| S1 cover | glowing four-colour DNA helix over a wall of sequencing-read bars, server rows below | flow cell chip + barcoded tube rack | fibre-optic bundle, glowing tips |
+| S2 research | chromatin fibre on histone spools folded into two cohesin-ringed loops, red Hi-C triangle heatmap behind | 96-well plate + microtubes | pipette tips |
+| S3 field | server aisle with four-colour base-sequence light streams pouring into racks, plain grey instrument at the base | cable tray with fibre and transceivers | rack door edge with status LEDs |
+| S4 AI engineering | branching glowing node graph over a GPU server board with heatsinks | accelerator board corner | glowing cables and copper wire |
+| S5 finale | data-centre hall, DNA helix rising into neural-network nodes, dark open sky on the left | (none, see below) | rack door edge reused from S3 |
+
+Generation: 19 calls this round (#23-#41 in `work/gen-log.csv`). #23-#27 were
+wasted on the v1 prompts (the prompt file had not been updated); #41 failed with
+HTTP 402, image API prepaid credit depleted, so s5-mid and the four new wipe bands
+were never generated. Stopgaps, all without generation calls:
+
+- `s5-mid` ships as a fully transparent placeholder (empty box, always culled).
+  S5 runs as a 2-plane scene.
+- `s5-near` is a copy of the new `s3-near` rack-door edge.
+- Wipes w1-w3 (steel slab, steel column, beam with cable tray) are kept from v1;
+  `w4` is the v1 concrete lintel regraded dark and cool (`work/fill-v2.mjs`).
+
+The finale plate is now dark, so the finale copy, the "Other views" label and the
+wordmark use light ink; the copy block moved to the open left sky
+(`left: 21vw`), and on portrait screens the S5 pan centres the helix and the copy
+gets the same feathered veil as S2/S3.

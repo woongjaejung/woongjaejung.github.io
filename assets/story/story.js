@@ -13,11 +13,12 @@ const LAYER_DIR = "assets/story/layers/";
 // the outward direction each cutout may travel (never inward, so cut edges stay offscreen).
 // pan: on portrait screens, which horizontal point of the frame sits at the viewport centre.
 const SCENES = [
-  { id: "s1", span: [0, 0.24], pan: 0.5, mid: { box: [0, 0.577, 0.357, 1], dir: [-1, 1] }, near: { box: [0.575, 0, 1, 0.418], dir: [1, -1] } },
-  { id: "s2", span: [0.16, 0.48], pan: 0.33, mid: { box: [0, 0.66, 0.36, 1], dir: [-1, 1] }, near: { box: [0.735, 0, 1, 0.371], dir: [1, -1] } },
-  { id: "s3", span: [0.4, 0.72], pan: 0.7, mid: { box: [0.586, 0.694, 0.953, 0.951], dir: [1, 1], amp: 0.5 }, near: { box: [0, 0, 0.251, 0.78], dir: [-1, -1] } },
-  { id: "s4", span: [0.64, 0.92], pan: 0.4, mid: { box: [0.07, 0.674, 0.301, 0.92], dir: [-1, 1], amp: 0.5, tuck: 0.045 }, near: { box: [0.734, 0, 1, 0.355], dir: [1, -1] } },
-  { id: "s5", span: [0.86, 1], pan: 0.45, mid: { box: [0, 0.625, 0.392, 0.922], dir: [-1, 1] }, near: { box: [0.797, 0.2875, 1, 1], dir: [1, 1] } },
+  { id: "s1", span: [0, 0.24], pan: 0.5, mid: { box: [0, 0.629, 0.373, 1], dir: [-1, 1], tuck: 0.035 }, near: { box: [0.484, 0, 1, 0.558], dir: [1, -1], tuck: 0.09 } },
+  { id: "s2", span: [0.16, 0.48], pan: 0.33, mid: { box: [0, 0.661, 0.465, 1], dir: [-1, 1] }, near: { box: [0.697, 0, 1, 0.323], dir: [1, -1] } },
+  { id: "s3", span: [0.4, 0.72], pan: 0.7, mid: { box: [0.628, 0.616, 1, 1], dir: [1, 1], amp: 0.5 }, near: { box: [0, 0, 0.203, 1], dir: [-1, 0] } },
+  { id: "s4", span: [0.64, 0.92], pan: 0.4, mid: { box: [0, 0.719, 0.333, 1], dir: [-1, 1], amp: 0.5 }, near: { box: [0.515, 0, 1, 0.462], dir: [1, -1], tuck: 0.04 } },
+  // s5 runs as a 2-plane scene: s5-mid is a transparent placeholder (box is empty, so it is always culled)
+  { id: "s5", span: [0.86, 1], pan: 0.8, mid: { box: [0, 1, 0, 1], dir: [-1, 1] }, near: { box: [0, 0, 0.203, 1], dir: [-1, 0] } },
 ];
 
 // Transitions: the seam between abutting scenes is always hidden inside the wipe band's solid spine.

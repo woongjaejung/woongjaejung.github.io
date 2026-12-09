@@ -81,9 +81,11 @@ html:lang(ko) .copy h2 { font-family: "IBM Plex Sans KR", var(--sans); font-weig
   background: radial-gradient(closest-side, rgba(9, 15, 22, 0.76), rgba(9, 15, 22, 0.72) 55%, rgba(9, 15, 22, 0.45) 76%, rgba(9, 15, 22, 0.15) 90%, rgba(9, 15, 22, 0));
   pointer-events: none;
 }
-.copy-s5 { left: 50%; top: 11dvh; transform: translateX(-50%); width: min(52vw, 46rem); text-align: center; }
-.copy-s5 h2 { color: var(--ink-dark); }
-.copy-s5 p { color: var(--ink-dark-soft); margin-left: auto; margin-right: auto; }
+/* v2 finale plate is a dark data-centre hall with the helix on the right: light ink, copy in the open left sky. */
+.copy-s5 { left: 21vw; top: 13dvh; width: min(46vw, 42rem); text-align: left; }
+.copy-s5 h2 { color: var(--ink-light); }
+.copy-s5 p { color: var(--ink-light-soft); }
+.copy-s5 .row, .copy-s5 .views { justify-content: flex-start; }
 
 /* Repo list */
 .repos { list-style: none; margin: 0.4em 0 1.1em; padding: 0; display: grid; gap: 0.7em; }
@@ -113,7 +115,7 @@ html:lang(ko) .copy h2 { font-family: "IBM Plex Sans KR", var(--sans); font-weig
 .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.2em 0 1.3em; }
 
 .views { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.35em 1.2em; font-size: clamp(0.9rem, min(1.02vw, 1.95dvh), 1.02rem); }
-.views span { color: var(--ink-dark-soft); font-weight: 500; }
+.views span { color: var(--ink-light-soft); font-weight: 500; }
 .views a {
   color: var(--ink-light); background: #121b20; font-weight: 500; text-decoration: none;
   padding: 0.38em 0.85em; border-radius: 999px; transition: background-color 0.2s ease, color 0.2s ease;
@@ -134,7 +136,7 @@ html:lang(ko) .copy h2 { font-family: "IBM Plex Sans KR", var(--sans); font-weig
   color: var(--ink-light); text-decoration: none; letter-spacing: -0.01em;
 }
 .actions { display: flex; gap: 0.55rem; }
-body[data-ink="dark"] .brand-mark { color: var(--ink-dark); }
+/* v2: every plate is dark, so the wordmark stays light ink on the finale too (data-ink is kept for compatibility). */
 
 /* Wipe bands */
 #wipes { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
@@ -182,8 +184,8 @@ dialog::backdrop { background: rgba(6, 10, 13, 0.62); }
   .copy p { font-size: 0.98rem; }
   .copy-s4::before { inset: -18% -12% -10% -12%; }
   /* Portrait crops pull the hero objects behind the copy: add the same soft feathered veil. */
-  .copy-s2, .copy-s3 { isolation: isolate; }
-  .copy-s2::before, .copy-s3::before {
+  .copy-s2, .copy-s3, .copy-s5 { isolation: isolate; }
+  .copy-s2::before, .copy-s3::before, .copy-s5::before {
     content: ""; position: absolute; z-index: -1; inset: -22% -14% -18% -14%; pointer-events: none;
     background: radial-gradient(closest-side, rgba(9, 15, 22, 0.72), rgba(9, 15, 22, 0.62) 60%, rgba(9, 15, 22, 0.25) 85%, rgba(9, 15, 22, 0));
   }
