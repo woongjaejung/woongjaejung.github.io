@@ -1,0 +1,204 @@
+# story.html plan: Shot, Sightline & Continuity Plan
+
+Fourth view of the portfolio. Built with the `nano-banana-parallax` workflow
+(Google demolab, Apache-2.0): five scenes, three image planes each, one scroll
+progress value `p` drives every transform. All copy facts come from
+`data/content.json` and `data/repos.json`. No people, faces, hands, logos,
+brand marks, readable text, or recognisable commercial instrument designs in
+any image.
+
+## Style Anchor
+
+> cinematic photograph moving from night to sunrise, cool teal and slate-blue
+> ambient light with warm amber practical lamps, brushed steel, frosted glass
+> and matte concrete, deep indigo shadows, fine 35mm film grain
+
+The light arc follows the career arc: night lab (research) to an artificially
+lit server aisle (field work) to blue-hour dawn (AI engineering) to sunrise
+(contact).
+
+Every prompt ends with the shared guard sentence:
+
+> No people, no faces, no hands, no human figures, no logos, no brand names,
+> no readable text, letters or numbers, no recognisable commercial instrument
+> design.
+
+## Timeline (scroll progress p)
+
+| Window | Range | What happens |
+|---|---|---|
+| Cover rest | 0.00 - 0.16 | Giant title, top chrome hidden at p < 0.015, title fades 0.05 - 0.14 |
+| T1 cover to research | 0.16 - 0.24 | Vertical tilt down, steel bench slab band hides the seam |
+| Research rest | 0.24 - 0.40 | |
+| T2 research to field | 0.40 - 0.48 | Lateral track right to left past a steel structural column |
+| Field rest | 0.48 - 0.64 | |
+| T3 field to AI | 0.64 - 0.72 | Vertical tilt down, brushed steel crossbeam band |
+| AI rest | 0.72 - 0.86 | |
+| T4 AI to finale | 0.86 - 0.92 | Vertical tilt up into the sky, concrete lintel band |
+| Finale rest | 0.92 - 1.00 | |
+
+QA stops: chapters `0.00,0.08,0.32,0.56,0.79,0.97`, transitions
+`0.16:0.24,0.40:0.48,0.64:0.72,0.86:0.92`.
+
+Both plates stay at `opacity: 1` during every transition. Scenes abut exactly
+(outgoing moves by `-t * 100%`, incoming by `(1 - t) * 100%` on the same axis),
+so there is no overlap and no double exposure. The wipe band travels slightly
+faster than the seam (near-lens speed) and always covers it: it starts fully
+offscreen at `t = 0` and leaves fully offscreen at `t = 1`.
+
+## Scenes
+
+### S1 Cover: night genomics lab
+
+- Framing: centred headline over open space.
+- z-scene: wide night-time molecular biology lab, long empty benches receding
+  toward a tall dark window in the centre, cool blue-teal light, one warm amber
+  task lamp pool far right. Centre 55% of the frame (vertical 25% - 75%) is a
+  calm dark window wall for the title.
+- z-mid: bottom-left bench corner with a rack of sample tubes and a glass beaker,
+  bled off the bottom and left edges, top silhouette below 55% height, rising
+  into the lower-left of the title (title sandwiched between z-scene and z-mid).
+- z-near: top-right overhanging steel shelf with amber glass reagent bottles,
+  bled off the top and right edges, empty below 30% height.
+- Copy: title `Woongjae Jung`, line under it from `profile.tagline`.
+
+### S2 Research: chromatin, macro study
+
+- Framing: right-hand hero, copy pocket left.
+- z-scene: macro photograph of a translucent glass sculpture of a DNA double
+  helix wrapped around round histone spools (a chromatin model), standing on a
+  dark lab bench in the right 45% of the frame, cool rim light on glass. Left
+  50% is a soft out-of-focus dark lab wall.
+- z-mid: bottom-left: blue-capped microtube rack on the bench edge, bled off the
+  bottom edge, below 30% height.
+- z-near: top-left: a few out-of-focus clear pipette tips hanging into frame
+  from the top-left corner, bokeh, empty below 25% height and right of 30%.
+- Copy (from `experience[1]`, `education[0]`, `publications[2]`): Yonsei
+  epigenetics lab team lead 2017 to 2022, Python/R/Bash pipelines, Ph.D. 2022,
+  first-author CTCF paper. Button opens the papers dialog.
+
+### S3 Field: server aisle
+
+- Framing: left asymmetry, copy pocket right.
+- z-scene: long data-centre aisle seen off-axis, unbranded server racks with
+  small cool blue status lights receding along the left 45%; the right half is
+  a calm dark matte wall with a soft gradient of light.
+- z-mid: bottom-right: coiled network cable spools and a closed plain steel case
+  on a raised-floor tile, bled off the bottom and right edges, below 30% height.
+- z-near: left edge: a thick bundle of cables hanging from the top-left corner,
+  bled off top and left, out of focus, left 18% only.
+- Copy (from `experience[0]`, `profile.award`): Illumina Korea since 2022, single
+  technical bridge to HQ, DRAGEN, cloud, infrastructure, NGS pipelines, 2024 MVP
+  Asia Middle East Region. Company name appears only as text, never as a logo.
+
+### S4 AI engineering: desk at blue-hour dawn
+
+- Framing: bottom-third cinema framing, copy pocket upper left.
+- z-scene: an engineer's desk in front of a large window at blue-hour dawn, an
+  out-of-focus generic city skyline low on the horizon (no landmarks), dark
+  monitors with only a faint glow. The upper-left 55% is calm dawn sky.
+- z-mid: bottom-left: a short stack of plain hardcover books with a small
+  potted succulent, standing on the desk (the plate already holds the keyboard,
+  notebook and mug on the right, so the mid layer moved to the open left side).
+- z-near: top-right: trailing leaves of a hanging plant, bled off the top and
+  right edges, out of focus.
+- Copy: four featured repos from `data/repos.json` (opspilot-enterprise-agent,
+  fieldrag-v3, claudex5-engineering-harness, serviceflow) with short factual
+  paraphrases of their descriptions, plus a link to all projects.
+
+### S5 Finale: rooftop at sunrise
+
+- Framing: wide horizon, centred copy over open sky.
+- z-scene: wide rooftop terrace above a low generic city at sunrise, warm haze
+  on the horizon in the lower 30%, vast pale open sky across the upper 65%.
+- z-mid: bottom-left: a wooden bench and concrete planter, bled off the bottom
+  and left edges, below 28% height.
+- z-near: right edge: a dark steel railing post with a potted olive branch,
+  bled off the right and bottom edges, right 20% only.
+- Copy (from `profile.intro`, `contact`): email, LinkedIn, GitHub, résumé dialog
+  (rendered at runtime from `data/content.json`), links to the other three views.
+
+## Transition wipe layers (RGBA bands, cropped to their alpha bounds)
+
+| Id | Between | Shape | Prompt subject |
+|---|---|---|---|
+| w1 | S1 to S2 | full-width horizontal band, middle 30% height | dark steel lab bench slab edge |
+| w2 | S2 to S3 | full-height vertical column, centre 30% width | brushed steel structural column |
+| w3 | S3 to S4 | full-width horizontal band | brushed steel crossbeam / cable tray |
+| w4 | S4 to S5 | full-width horizontal band | concrete window lintel |
+
+## Image prompts
+
+All generated at 4K 16:9 with `gemini-nano-banana-3`. Scene plates use
+`--background opaque`; mid, near and wipe layers use
+`--background transparent --ref work/sN_scene_raw.png`.
+
+### S1
+
+- scene: Full-frame edge-to-edge 16:9 cinematic night photograph of a modern molecular biology lab: long empty lab benches recede toward a tall dark window in the centre of the frame, cool teal and slate-blue ambient light, one warm amber task lamp pool at the far right, brushed steel and frosted glass, deep indigo shadows, fine film grain. Keep the centre of the frame from 25% to 75% height a calm, dark, low-detail window wall so a giant title reads cleanly, and keep the bottom-left corner and the top-right corner simple so separate foreground elements can frame the view. {guard}
+- mid: Matching the exact camera elevation angle, real-world scale, directional light and palette of the reference image: a close-up foreground lab bench corner with a plastic rack of sample tubes and a glass beaker, resting believably off the bottom-left edge of the 16:9 frame, occupying only the left 35% and keeping its top silhouette below 55% height so the rest stays completely empty and transparent. Realistic contact shadows, no white rim light, isolated on a completely transparent background, RGBA PNG. {guard}
+- near: Matching the exact lighting, colour temperature and haze of the reference image: a close-up overhanging steel shelf holding amber glass reagent bottles, anchored strictly along the top-right corner and bleeding off the top and right edges of the 16:9 frame, leaving everything below 30% height and left of 60% width completely empty and transparent. Slight out-of-focus softness, dark ambient shadows, no white rim light, isolated on a completely transparent background, RGBA PNG. {guard}
+
+### S2
+
+- scene: Full-frame edge-to-edge 16:9 macro photograph in a dark night lab: a translucent glass sculpture of a DNA double helix wound around round histone spools, a chromatin model, stands on a dark lab bench in the right 45% of the frame, cool teal rim light catching the glass, warm amber glow far behind. Keep the left 50% a soft out-of-focus dark lab wall, calm and free of detail from top to bottom so text reads cleanly, and keep the bottom-left and top-left corners simple. {guard}
+- mid: Matching the exact camera elevation angle, real-world scale, directional light and palette of the reference image: a close-up rack of small blue-capped microtubes on the bench edge, resting believably off the bottom edge in the left 40% of the 16:9 frame, keeping its top silhouette below 28% height so the upper area stays completely empty and transparent. Realistic contact shadows, no white rim light, RGBA PNG. {guard}
+- near: Matching the exact lighting and colour temperature of the reference image: a few out-of-focus clear plastic pipette tips hanging into frame from the top-left corner, bleeding off the top and left edges, with soft bokeh, leaving everything below 25% height and right of 30% width completely empty and transparent. No white rim light, isolated on a completely transparent background, RGBA PNG. {guard}
+
+### S3
+
+- scene: Full-frame edge-to-edge 16:9 cinematic photograph of a long data-centre aisle seen off-axis: plain unbranded server racks with small cool blue status lights recede along the left 45% of the frame toward a soft glow, polished raised-floor tiles, slate-blue ambient light, deep indigo shadows, fine film grain. Keep the right half a calm dark matte wall with a gentle gradient of light, free of detail from top to bottom so text reads cleanly, and keep the bottom-right corner and the left edge simple. {guard}
+- mid: Matching the exact camera elevation angle, real-world scale, directional light and palette of the reference image: coiled network cable spools and a closed plain steel equipment case resting on a raised-floor tile, believably off the bottom-right edge of the 16:9 frame, occupying the right 35% and keeping its top silhouette below 28% height so everything above stays completely empty and transparent. Realistic contact shadows, no white rim light, RGBA PNG. {guard}
+- near: Matching the exact lighting and haze of the reference image: a thick out-of-focus bundle of black and blue cables hanging from the top-left corner, bleeding off the top and left edges, occupying only the left 18% of the 16:9 frame and leaving the rest completely empty and transparent. Dark ambient shadows, no white rim light, isolated on a completely transparent background, RGBA PNG. {guard}
+
+### S4
+
+- scene: Full-frame edge-to-edge 16:9 photograph at blue-hour dawn: an engineer's wooden desk in front of a large window, an out-of-focus generic city skyline sitting low on the horizon at 70% height, two dark monitors with only a faint cool glow on the right side of the desk, cool slate-blue sky warming to pale amber at the horizon. Keep the upper-left 55% of the frame calm open dawn sky, free of detail so text reads cleanly, and keep the bottom-right corner and top-right corner simple. {guard}
+- mid: Matching the exact camera elevation angle, real-world scale, directional light and palette of the reference image: the near corner of the wooden desk with a plain dark keyboard, a closed notebook and a ceramic mug, resting believably off the bottom-right edge of the 16:9 frame, occupying the right 40% and keeping its top silhouette below 30% height so everything above stays completely empty and transparent. Realistic contact shadows, no white rim light, RGBA PNG. {guard}
+- near: Matching the exact lighting and colour temperature of the reference image: trailing leaves of a hanging pothos plant, out of focus, anchored along the top-right corner and bleeding off the top and right edges of the 16:9 frame, leaving everything below 35% height and left of 70% width completely empty and transparent. Dark natural silhouette, no white rim light, isolated on a completely transparent background, RGBA PNG. {guard}
+
+### S5
+
+- scene: Full-frame edge-to-edge 16:9 photograph of a wide rooftop terrace above a low generic city at sunrise: warm amber haze along the horizon in the lower 30% of the frame, vast pale open sky across the upper 65% shading from soft peach to light blue, concrete terrace floor, fine film grain. Keep the centre and upper sky completely calm and free of birds, clouds with hard edges or detail so dark text reads cleanly, and keep the bottom-left corner and the right edge simple. {guard}
+- mid: Matching the exact camera elevation angle, real-world scale, directional light and palette of the reference image: a wooden bench beside a concrete planter with low grasses, resting believably off the bottom-left edge of the 16:9 frame, occupying the left 35% and keeping its top silhouette below 28% height so everything above stays completely empty and transparent. Realistic contact shadows, no white rim light, RGBA PNG. {guard}
+- near: Matching the exact directional light and haze of the reference image: a close-up dark steel railing post with a potted olive branch, anchored along the right edge and bleeding off the right and bottom edges of the 16:9 frame, occupying only the right 20% and leaving the rest completely empty and transparent. Dark ambient shadows, no white rim light, isolated on a completely transparent background, RGBA PNG. {guard}
+
+### Wipes
+
+- w1 (ref S1 scene): Matching the exact lighting and material palette of the reference image: a close-up full-width horizontal dark steel lab bench slab edge spanning continuously from the very left edge to the very right edge across the middle 30% height of the 16:9 frame, with completely empty transparent space above and below it and zero vertical supports. Solid opaque material across the full width, crisp top and bottom edges, no white rim light, RGBA PNG. {guard}
+- w2 (ref S2 scene): Matching the exact lighting and shadow tones of the reference image: a close-up full-height brushed steel structural column spanning continuously from the very top edge to the very bottom edge across the centre 30% of the 16:9 frame, with completely empty transparent space on both the left 35% and right 35%. Solid opaque centre spine, dark natural shadows, no white rim light, RGBA PNG. {guard}
+- w3 (ref S3 scene): Matching the exact lighting and material palette of the reference image: a close-up full-width brushed steel crossbeam carrying a cable tray, spanning continuously from the very left edge to the very right edge across the middle 30% height of the 16:9 frame, with completely empty transparent space above and below it and zero vertical pillars. Solid opaque material across the full width, crisp top and bottom edges, no white rim light, RGBA PNG. {guard}
+- w4 (ref S4 scene): Matching the exact lighting and material palette of the reference image: a close-up full-width smooth concrete window lintel spanning continuously from the very left edge to the very right edge across the middle 30% height of the 16:9 frame, with completely empty transparent space above and below it and zero vertical pillars. Solid opaque material across the full width, crisp top and bottom edges, no white rim light, RGBA PNG. {guard}
+
+## What actually shipped (generation log summary)
+
+- 22 generation calls in total: 19 planned layers plus 3 re-rolls of layers that
+  failed inspection.
+  - s1 mid: the first beaker carried generated graduation numerals. Re-rolled as a
+    plain flask with unlabeled tubes.
+  - s3 mid: the first prop group carried its own spotlight halo on the wall.
+    Re-rolled with "no spotlight, no light spill".
+  - s4 mid: the first layer painted its own desk patch, which left a hard seam.
+    Re-rolled as books and a succulent with no surface drawn.
+- s2 near was mirrored with `clean-rgba --flip-x` to the top-right corner so the
+  pipette tips frame the sculpture instead of the copy pocket.
+- Final prompts are the ones in `work/prompts.json` at generation time; the
+  prompts above are the plan and differ only in those three re-rolled mid layers.
+- The S4 copy block has a soft feathered radial veil, and so does the cover line;
+  on portrait screens the S2 and S3 copy blocks get the same veil. All 12 desktop
+  contrast audits pass in English and Korean.
+
+## Budget
+
+19 planned generation calls (15 layers + 4 wipes) at an estimated $0.113 each,
+about $2.15. Hard cap 70 calls in total including re-rolls; only layers that
+fail inspection are re-generated; at most 2 concurrent calls. Every call is
+logged to `work/gen-log.csv` (not committed).
+
+## Delivery
+
+- `story.html`, `assets/story/story.css`, `assets/story/story.js`,
+  `assets/story/copy.json`, `assets/story/layers/*.webp`.
+- Each layer ships as `-3840.webp` and a sharp-downscaled `-1920.webp`, chosen
+  through `srcset` / `sizes`.
+- QA hooks: `?p=<0..1>`, `?screenshot=1`, `?reducedMotion=1`.

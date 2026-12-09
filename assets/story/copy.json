@@ -1,0 +1,90 @@
+{
+  "_note": "Story view copy. Facts come from data/content.json and data/repos.json only. No em or en dashes, no numbering.",
+  "ui": {
+    "lang_switch": { "en": "KO", "ko": "EN" },
+    "lang_switch_label": { "en": "Switch to Korean", "ko": "영어로 전환" },
+    "resume": { "en": "Résumé", "ko": "이력서" },
+    "close": { "en": "Close", "ko": "닫기" },
+    "brand_label": { "en": "Back to the top", "ko": "맨 위로" },
+    "loading": { "en": "Loading the story", "ko": "이야기를 불러오는 중" },
+    "experience": { "en": "Experience", "ko": "경력" },
+    "education": { "en": "Education", "ko": "학력" },
+    "publications": { "en": "Publications", "ko": "논문" },
+    "skills": { "en": "Skills", "ko": "기술" },
+    "papers_title": { "en": "Papers", "ko": "논문" },
+    "first_author": { "en": "First author", "ko": "1저자" },
+    "co_author": { "en": "Co-author", "ko": "공저자" }
+  },
+  "cover": {
+    "title": { "en": "Woongjae Jung", "ko": "Woongjae Jung" },
+    "line": {
+      "en": "Field bioinformatics scientist and AI engineer with a Ph.D. in bioinformatics and epigenomics.",
+      "ko": "필드 생물정보학 과학자이자 AI 엔지니어. 생물정보학과 후성유전체학 박사입니다."
+    }
+  },
+  "research": {
+    "headline": { "en": "A Ph.D. in epigenomics, built on pipelines", "ko": "파이프라인 위에 세운 후성유전체학 박사" },
+    "body": {
+      "en": "From 2017 to 2022 I led the bioinformatics team at the Yonsei University College of Medicine epigenetics lab, building Python, R and Bash pipelines for large-scale genomic and epigenomic data and running the lab's Linux servers.",
+      "ko": "2017년부터 2022년까지 연세대학교 의과대학 후성유전학 연구실에서 생물정보학 팀을 이끌었습니다. 대규모 유전체와 후성유전체 데이터를 처리하는 Python, R, Bash 파이프라인을 만들고 연구실 리눅스 서버를 운영했습니다."
+    },
+    "body2": {
+      "en": "I earned the Ph.D. at Soongsil University in 2022. My first-author paper showed that removing CTCF from the mouse liver leads to fatty liver through stronger PPARγ signalling.",
+      "ko": "2022년 숭실대학교에서 박사 학위를 받았습니다. 1저자 논문에서는 마우스 간에서 CTCF를 제거하면 PPARγ 신호가 강해져 지방간이 생긴다는 것을 보였습니다."
+    },
+    "cta": { "en": "Read the papers", "ko": "논문 보기" }
+  },
+  "field": {
+    "headline": { "en": "One technical bridge from customer to HQ", "ko": "고객과 본사를 잇는 하나의 기술 창구" },
+    "body": {
+      "en": "Since 2022 at Illumina Korea I have owned complex issues end to end for Korean enterprise customers, across DRAGEN, cloud platforms, customer infrastructure and NGS pipelines.",
+      "ko": "2022년부터 일루미나 코리아에서 국내 엔터프라이즈 고객의 복합 이슈를 처음부터 끝까지 맡고 있습니다. DRAGEN, 클라우드 플랫폼, 고객 인프라, NGS 파이프라인까지 다룹니다."
+    },
+    "body2": {
+      "en": "That work earned the 2024 MVP award for the Asia Middle East region.",
+      "ko": "이 일로 2024년 아시아·중동 지역 MVP를 받았습니다."
+    }
+  },
+  "ai": {
+    "headline": { "en": "Agents that ask before they act", "ko": "실행 전에 먼저 묻는 에이전트" },
+    "body": {
+      "en": "I use LLM and agent tooling daily in diagnostic and delivery work. A few public builds:",
+      "ko": "LLM과 에이전트 도구를 진단과 전달 업무에 매일 씁니다. 공개한 작업 몇 가지:"
+    },
+    "repos": [
+      {
+        "name": "opspilot-enterprise-agent",
+        "en": "Cited RAG plus a tool agent that waits for human approval.",
+        "ko": "인용이 붙는 RAG와 사람 승인을 기다리는 도구 에이전트."
+      },
+      {
+        "name": "fieldrag-v3",
+        "en": "Grounded RAG for field-support QA, with diagnostic evals.",
+        "ko": "필드 지원 QA용 근거 기반 RAG와 진단 평가."
+      },
+      {
+        "name": "claudex5-engineering-harness",
+        "en": "Claude Code and Codex together, with role routing and review gates.",
+        "ko": "Claude Code와 Codex를 역할 라우팅, 리뷰 게이트로 함께 운영."
+      },
+      {
+        "name": "serviceflow",
+        "en": "Service workflow demo with explicit confirmation and an EN/KO UI.",
+        "ko": "명시적 확인 단계와 한/영 화면을 갖춘 서비스 워크플로 데모."
+      }
+    ],
+    "cta": { "en": "See all projects", "ko": "전체 프로젝트 보기" }
+  },
+  "finale": {
+    "headline": { "en": "Bring me the ambiguous problem", "ko": "모호한 문제를 가져와 주세요" },
+    "body": {
+      "en": "I turn ambiguous problems at enterprise and clinical sites into reliable, deployed solutions.",
+      "ko": "기업과 임상 현장의 모호한 문제를 신뢰할 수 있는 해법으로 만들어 배포합니다."
+    },
+    "email": { "en": "Email me", "ko": "이메일 보내기" },
+    "views_label": { "en": "Other views", "ko": "다른 보기" },
+    "view_browser": { "en": "Genome browser", "ko": "게놈 브라우저" },
+    "view_run": { "en": "Run monitor", "ko": "런 모니터" },
+    "view_classic": { "en": "Classic", "ko": "클래식" }
+  }
+}

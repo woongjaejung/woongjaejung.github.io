@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Woongjae (Jae) Jung: Story view</title>
+  <meta name="description" content="The career of Woongjae (Jae) Jung told as a scroll story: epigenomics research, field bioinformatics, and AI engineering." />
+  <meta name="theme-color" content="#0d1418" />
+  <meta property="og:title" content="Woongjae (Jae) Jung: Story view" />
+  <meta property="og:description" content="Field bioinformatics scientist and AI engineer with a Ph.D. in bioinformatics and epigenomics." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/story/story.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>" />
+  <script type="module" src="assets/story/story.js"></script>
+</head>
+<body>
+  <div id="stage-loader" role="status" aria-live="polite"><span data-k="ui.loading">Loading the story</span></div>
+
+  <header id="chrome" inert>
+    <a class="brand-mark" href="#top" data-k-aria="ui.brand_label" aria-label="Back to the top">Woongjae Jung</a>
+    <div class="actions">
+      <button id="lang-btn" class="btn btn-quiet" type="button" data-k="ui.lang_switch" data-k-aria="ui.lang_switch_label" aria-label="Switch to Korean">KO</button>
+      <button class="btn" type="button" data-open="resume-dialog" data-k="ui.resume">Résumé</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section class="scene" id="s1" aria-labelledby="cover-title">
+      <div class="frame">
+        <h1 class="cover-title" id="cover-title" data-k="cover.title">Woongjae Jung</h1>
+      </div>
+      <div class="copy copy-s1">
+        <p class="cover-line" data-k="cover.line">Field bioinformatics scientist and AI engineer with a Ph.D. in bioinformatics and epigenomics.</p>
+      </div>
+    </section>
+
+    <section class="scene" id="s2" aria-labelledby="h-research">
+      <div class="frame"></div>
+      <div class="copy copy-s2">
+        <h2 id="h-research" data-k="research.headline">A Ph.D. spent on how genomes fold</h2>
+        <p data-k="research.body"></p>
+        <p data-k="research.body2"></p>
+        <button class="btn" type="button" data-open="papers-dialog" data-k="research.cta">Read the papers</button>
+      </div>
+    </section>
+
+    <section class="scene" id="s3" aria-labelledby="h-field">
+      <div class="frame"></div>
+      <div class="copy copy-s3">
+        <h2 id="h-field" data-k="field.headline">One technical bridge from customer to HQ</h2>
+        <p data-k="field.body"></p>
+        <p data-k="field.body2"></p>
+      </div>
+    </section>
+
+    <section class="scene" id="s4" aria-labelledby="h-ai">
+      <div class="frame"></div>
+      <div class="copy copy-s4">
+        <h2 id="h-ai" data-k="ai.headline">Agents that ask before they act</h2>
+        <p data-k="ai.body"></p>
+        <ul class="repos" id="repo-list"></ul>
+        <a class="btn" href="classic.html#projects" data-k="ai.cta">See all projects</a>
+      </div>
+    </section>
+
+    <section class="scene" id="s5" aria-labelledby="h-finale">
+      <div class="frame"></div>
+      <div class="copy copy-s5">
+        <h2 id="h-finale" data-k="finale.headline">Bring me the ambiguous problem</h2>
+        <p data-k="finale.body"></p>
+        <div class="row">
+          <a class="btn btn-primary" id="email-link" href="mailto:" data-k="finale.email">Email me</a>
+          <button class="btn" type="button" data-open="resume-dialog" data-k="ui.resume">Résumé</button>
+          <a class="btn" id="linkedin-link" href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" id="github-link" href="#" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <nav class="views" aria-label="Other views">
+          <span data-k="finale.views_label">Other views</span>
+          <a href="index.html?view=browser" data-k="finale.view_browser">Genome browser</a>
+          <a href="run.html" data-k="finale.view_run">Run monitor</a>
+          <a href="classic.html" data-k="finale.view_classic">Classic</a>
+        </nav>
+      </div>
+    </section>
+
+    <div id="wipes" aria-hidden="true"></div>
+  </main>
+
+  <div id="track" aria-hidden="true"></div>
+
+  <dialog id="resume-dialog" aria-labelledby="resume-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="resume-title" data-k="ui.resume">Résumé</h2>
+        <button class="btn btn-quiet" type="button" data-close data-k="ui.close">Close</button>
+      </div>
+      <div id="resume-body"></div>
+    </div>
+  </dialog>
+
+  <dialog id="papers-dialog" aria-labelledby="papers-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="papers-title" data-k="ui.papers_title">Papers</h2>
+        <button class="btn btn-quiet" type="button" data-close data-k="ui.close">Close</button>
+      </div>
+      <ul id="papers-body" class="entries"></ul>
+    </div>
+  </dialog>
+</body>
+</html>
