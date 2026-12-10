@@ -17,17 +17,16 @@ const SCENES = [
   { id: "s2", span: [0.16, 0.48], pan: 0.33, mid: { box: [0, 0.661, 0.465, 1], dir: [-1, 1] }, near: { box: [0.697, 0, 1, 0.323], dir: [1, -1] } },
   { id: "s3", span: [0.4, 0.72], pan: 0.7, mid: { box: [0.628, 0.616, 1, 1], dir: [1, 1], amp: 0.5 }, near: { box: [0, 0, 0.203, 1], dir: [-1, 0] } },
   { id: "s4", span: [0.64, 0.92], pan: 0.4, mid: { box: [0, 0.719, 0.333, 1], dir: [-1, 1], amp: 0.5 }, near: { box: [0.515, 0, 1, 0.462], dir: [1, -1], tuck: 0.04 } },
-  // s5 runs as a 2-plane scene: s5-mid is a transparent placeholder (box is empty, so it is always culled)
-  { id: "s5", span: [0.86, 1], pan: 0.8, mid: { box: [0, 1, 0, 1], dir: [-1, 1] }, near: { box: [0, 0, 0.203, 1], dir: [-1, 0] } },
+  { id: "s5", span: [0.86, 1], pan: 0.8, mid: { box: [0, 0.773, 0.449, 1], dir: [-1, 1] }, near: { box: [0, 0, 0.203, 1], dir: [-1, 0] } },
 ];
 
 // Transitions: the seam between abutting scenes is always hidden inside the wipe band's solid spine.
 // band = solid span of the wipe image along the travel axis (fractions of the frame).
 const TRANSITIONS = [
-  { from: 0, to: 1, start: 0.16, end: 0.24, axis: "down", wipe: "w1", band: [0.3338, 0.6657] },
-  { from: 1, to: 2, start: 0.4, end: 0.48, axis: "left", wipe: "w2", band: [0.4487, 0.551] },
-  { from: 2, to: 3, start: 0.64, end: 0.72, axis: "down", wipe: "w3", band: [0.3847, 0.6074] },
-  { from: 3, to: 4, start: 0.86, end: 0.92, axis: "up", wipe: "w4", band: [0.3634, 0.638] },
+  { from: 0, to: 1, start: 0.16, end: 0.24, axis: "down", wipe: "w1", band: [0.4296, 0.5764] },
+  { from: 1, to: 2, start: 0.4, end: 0.48, axis: "left", wipe: "w2", band: [0.3971, 0.6026] },
+  { from: 2, to: 3, start: 0.64, end: 0.72, axis: "down", wipe: "w3", band: [0.338, 0.6648] },
+  { from: 3, to: 4, start: 0.86, end: 0.92, axis: "up", wipe: "w4", band: [0.3338, 0.6657] },
 ];
 
 const AMP = { zoom: 0.035, mid: 0.018, near: 0.045 };

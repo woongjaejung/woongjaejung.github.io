@@ -222,7 +222,7 @@ Style Anchor v2:
 | S2 research | chromatin fibre on histone spools folded into two cohesin-ringed loops, red Hi-C triangle heatmap behind | 96-well plate + microtubes | pipette tips |
 | S3 field | server aisle with four-colour base-sequence light streams pouring into racks, plain grey instrument at the base | cable tray with fibre and transceivers | rack door edge with status LEDs |
 | S4 AI engineering | branching glowing node graph over a GPU server board with heatsinks | accelerator board corner | glowing cables and copper wire |
-| S5 finale | data-centre hall, DNA helix rising into neural-network nodes, dark open sky on the left | (none, see below) | rack door edge reused from S3 |
+| S5 finale | data-centre hall, DNA helix rising into neural-network nodes, dark open sky on the left | rack-row corner block (v2 finish) | rack door edge reused from S3 |
 
 Generation: 19 calls this round (#23-#41 in `work/gen-log.csv`). #23-#27 were
 wasted on the v1 prompts (the prompt file had not been updated); #41 failed with
@@ -239,3 +239,20 @@ The finale plate is now dark, so the finale copy, the "Other views" label and th
 wordmark use light ink; the copy block moved to the open left sky
 (`left: 21vw`), and on portrait screens the S5 pan centres the helix and the copy
 gets the same feathered veil as S2/S3.
+
+### v2 finish (2026-12-10)
+
+Credit was topped up, and the stopgaps were replaced with 5 generation calls (#42-#46, all ok;
+cumulative 46/70):
+
+- `s5-mid`: a corner block of rack rows (bottom-left, 0-45% x, 77-100% y). The generated block
+  ended in a hard vertical crop, so its right ~10% is alpha-feathered into the hall haze
+  (`work/fix-finish.mjs`). S5 is a 3-plane scene again.
+- `w1`: horizontal bundle of black fibre cables with tie straps and teal glints (replaces v1 steel slab).
+- `w2`: full-height front-on server rack with status LEDs (replaces v1 steel column).
+- `w3`: ladder cable tray with cables and four-colour light strands (replaces v1 beam tray).
+  The tray is an open lattice, so the gaps inside the band rows are filled with a dark
+  navy back plate to keep the scene seam hidden.
+- `w4`: circuit-board strip with heatsinks and teal traces (replaces the regraded concrete lintel).
+- `s5-near` stays the S3 rack-door edge (it matches the hall racks; no call spent).
+- `band` values in `TRANSITIONS` were re-measured with `inspect-alpha` (solid >85% span).
