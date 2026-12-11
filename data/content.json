@@ -152,7 +152,29 @@
         "agent",
         "diagnostic evals",
         "BM25"
-      ]
+      ],
+      "evidence": {
+        "source": "https://github.com/woongjaejung/fieldrag-v3#readme",
+        "checked": "2026-12-11",
+        "facts": [
+          {
+            "en": "Every answer carries inline citations to the retrieved context, with an explicit refusal path when the context does not support an answer.",
+            "ko": "모든 답에 근거 문서 인용이 붙고, 근거가 답을 뒷받침하지 않으면 답하지 않는 경로가 있습니다."
+          },
+          {
+            "en": "The corpus is synthetic: 20 field-support documents written from scratch, with no real product or customer information.",
+            "ko": "문서는 합성 데이터입니다. 직접 쓴 현장 지원 문서 20개이고 실제 제품·고객 정보는 없습니다."
+          },
+          {
+            "en": "Evaluated on a 100-question golden set across five categories of 20 questions each.",
+            "ko": "5개 유형 20문항씩, 100문항 평가 세트로 측정했습니다."
+          },
+          {
+            "en": "A personal project, not a production deployment.",
+            "ko": "개인 프로젝트이며 운영 서비스가 아닙니다."
+          }
+        ]
+      }
     },
     "ICA_CSV_Batch_Runner_showcase": {
       "exons": [
