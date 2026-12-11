@@ -334,3 +334,31 @@ Final prompt = lead + guard + subject + tail, assembled by `work/prompt-build.mj
 stops on the first 4xx with no retry). Transparent layers and bands use
 `--background transparent --ref work/<scene>_scene_raw.png`; `s4_scene` is opaque.
 Generate `s4_scene` first, because `s4_mid`, `s4_near` and `w4` use it as their reference.
+
+### Stage B: what shipped (2026-12-11)
+
+15 generation calls (#47-#61 in `work/gen-log.csv`), all ok; cumulative 61/66 (overall cap 70).
+11 planned layers, 3 re-rolls and 1 plate edit:
+
+| Layer | Shipped | Calls | Note |
+|---|---|---|---|
+| s4-scene | document shelves on the left dissolving into a bright point cloud on the right; left third dark | #47 | |
+| s3-near | glass flow cell, bottom centre (x 23-52%, y 51-100%), eight four-colour lanes | #48 | |
+| s4-mid | blank glass answer panel with three tabs, beams fanning into the point cloud (x 47-100%) | #49, #58 | #49 tabs carried text-like line marks; re-rolled with "blank glass shapes, nothing drawn inside" |
+| s4-near | paper fragments and node mesh on the top, right and bottom edges (x 27-100%) | #50 | |
+| s5-mid | four accelerator cards in one row, bottom right, graph rising above (x 50-100%) | #51, #60 | #51 showed 8-10 merged cards with pseudo-label strips; re-rolled with "exactly four cards, plain unmarked shrouds" |
+| s6-mid | small helix over rooftops, bottom left (x 0-36%, y 57-100%), opposite the plate's helix | #52, #59 | #52 came back as a hard-edged rectangular photo with its own sky; re-rolled as cut-out elements only |
+| w1-w5 | four-colour base-pair mist bands (horizontal w1, w3, w5; vertical w2, w4) | #53-#57 | w5 flipped vertically (`work/flip-w5.mjs`) so the S6 colour is on top |
+| s3-scene (edit) | the plate with the grey box at the rack foot removed | #61 | The flow cell hid most of the box, but a sliver showed right of the glass (x 48-51%); one edit call as the brief allows |
+
+- All `box` values and `band` values in `story.js` were re-measured with `inspect-alpha`.
+  The mist bands have a narrower solid spine than the v2 bands (w1 47-57%, w2 38-62%,
+  w3 48-57%, w4 37-63%, w5 39-59%); every transition capture still shows no bare seam.
+- `clean-rgba` writes alpha at quality 100, which made the new transparent layers 2-3x
+  heavier than v2. They were re-encoded at the v2-finish settings (quality 86, alpha 92,
+  `work/recompress-v3b.mjs`); `assets/story/` is 16.5 MB (v2 finish 7.4 MB) because S4 adds a
+  full scene and the mist bands carry far more soft alpha than the v2 solid bands.
+- The draft tail says "illustration". The new layers read as glossy 3D illustration next to
+  the photographic v2 layers (S1, S2, S3 plate); kept as drafted, for 곰박 to judge.
+- Replaced v2 files: `work/v2-replaced/` (s3-scene before the edit included). Rejected first
+  takes: `work/v3-rejected/`. Neither is committed.

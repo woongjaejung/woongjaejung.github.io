@@ -12,29 +12,29 @@ const LAYER_DIR = "assets/story/layers/";
 // Visible alpha bounds (fractions of the 16:9 frame, from inspect-alpha) and
 // the outward direction each cutout may travel (never inward, so cut edges stay offscreen).
 // pan: on portrait screens, which horizontal point of the frame sits at the viewport centre.
-// v3: six scenes. Boxes marked "placeholder" belong to stage A empty layers and are
-// re-measured with inspect-alpha when the stage B layers land.
+// v3: six scenes. Boxes of the stage B layers were measured with inspect-alpha (>5% alpha).
 const SCENES = [
   { id: "s1", span: [0, 0.2], pan: 0.5, mid: { box: [0, 0.629, 0.373, 1], dir: [-1, 1], tuck: 0.035 }, near: { box: [0.484, 0, 1, 0.558], dir: [1, -1], tuck: 0.09 } },
   { id: "s2", span: [0.13, 0.4], pan: 0.33, mid: { box: [0, 0.661, 0.465, 1], dir: [-1, 1] }, near: { box: [0.697, 0, 1, 0.323], dir: [1, -1] } },
-  // near: flow cell at the bottom centre, covering the grey box painted on the plate (placeholder box)
-  { id: "s3", span: [0.33, 0.6], pan: 0.7, mid: { box: [0.628, 0.616, 1, 1], dir: [1, 1], amp: 0.5 }, near: { box: [0.3, 0.62, 0.6, 1], dir: [0, 1] } },
-  // new RAG scene: centred copy; near frames the edges (placeholder boxes)
-  { id: "s4", span: [0.53, 0.77], pan: 0.5, mid: { box: [0.55, 0.1, 1, 0.9], dir: [1, 0], amp: 0.5 }, near: { box: [0, 0, 1, 1], dir: [0, -1] } },
-  // mid: GPU card row bottom right, streams rising into the plate's graph (placeholder box)
-  { id: "s5", span: [0.71, 0.93], pan: 0.4, mid: { box: [0.55, 0.3, 1, 1], dir: [1, 1], amp: 0.5 }, near: { box: [0.515, 0, 1, 0.462], dir: [1, -1], tuck: 0.04 } },
-  { id: "s6", span: [0.88, 1], pan: 0.8, mid: { box: [0, 0.773, 0.449, 1], dir: [-1, 1] }, near: { box: [0, 0, 0.203, 1], dir: [-1, 0] } },
+  // near: flow cell at the bottom centre, covering the grey box painted on the plate
+  { id: "s3", span: [0.33, 0.6], pan: 0.7, mid: { box: [0.628, 0.616, 1, 1], dir: [1, 1], amp: 0.5 }, near: { box: [0.2349, 0.5051, 0.5195, 1], dir: [0, 1] } },
+  // RAG scene: copy in the left half; mid = answer panel and beams (right), near = paper fragments on the top/right/bottom edges
+  { id: "s4", span: [0.53, 0.77], pan: 0.5, mid: { box: [0.4706, 0.0917, 1, 0.8486], dir: [1, 0], amp: 0.5 }, near: { box: [0.2719, 0, 1, 1], dir: [1, 0] } },
+  // mid: four GPU cards bottom right, streams rising into a graph
+  { id: "s5", span: [0.71, 0.93], pan: 0.4, mid: { box: [0.4958, 0.0667, 1, 1], dir: [1, 1], amp: 0.5 }, near: { box: [0.515, 0, 1, 0.462], dir: [1, -1], tuck: 0.04 } },
+  // mid: small helix over rooftops bottom left, opposite the plate's helix
+  { id: "s6", span: [0.88, 1], pan: 0.8, mid: { box: [0, 0.5731, 0.3635, 1], dir: [-1, 1] }, near: { box: [0, 0, 0.203, 1], dir: [-1, 0] } },
 ];
 
 // Transitions: the seam between abutting scenes is always hidden inside the wipe band's solid spine.
 // band = solid span of the wipe image along the travel axis (fractions of the frame).
 // Axes: down, left, down, left, up (never the same axis three times in a row).
 const TRANSITIONS = [
-  { from: 0, to: 1, start: 0.13, end: 0.2, axis: "down", wipe: "w1", band: [0.4296, 0.5764] },
-  { from: 1, to: 2, start: 0.33, end: 0.4, axis: "left", wipe: "w2", band: [0.3971, 0.6026] },
-  { from: 2, to: 3, start: 0.53, end: 0.6, axis: "down", wipe: "w3", band: [0.338, 0.6648] },
-  { from: 3, to: 4, start: 0.71, end: 0.77, axis: "left", wipe: "w4", band: [0.3971, 0.6026] },
-  { from: 4, to: 5, start: 0.88, end: 0.93, axis: "up", wipe: "w5", band: [0.3338, 0.6657] },
+  { from: 0, to: 1, start: 0.13, end: 0.2, axis: "down", wipe: "w1", band: [0.4694, 0.5741] },
+  { from: 1, to: 2, start: 0.33, end: 0.4, axis: "left", wipe: "w2", band: [0.3833, 0.6161] },
+  { from: 2, to: 3, start: 0.53, end: 0.6, axis: "down", wipe: "w3", band: [0.475, 0.5699] },
+  { from: 3, to: 4, start: 0.71, end: 0.77, axis: "left", wipe: "w4", band: [0.3661, 0.6302] },
+  { from: 4, to: 5, start: 0.88, end: 0.93, axis: "up", wipe: "w5", band: [0.3884, 0.5949] },
 ];
 // Title fade and the ink switch follow the timeline instead of fixed numbers.
 const COVER_FADE = [0.075, 0.125];
