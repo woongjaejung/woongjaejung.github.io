@@ -45,6 +45,19 @@
       "ko": "이 일로 2024년 아시아·중동 지역 MVP를 받았습니다."
     }
   },
+  "rag": {
+    "headline": { "en": "AI that answers with its sources", "ko": "근거를 붙여 답하는 AI" },
+    "body": {
+      "en": "FieldRAG v3 is a RAG prototype that answers with its sources and declines to answer when the documents do not support one.",
+      "ko": "FieldRAG v3는 출처와 함께 답하고, 근거가 없으면 답하지 않는 RAG 시제품입니다."
+    },
+    "body2": {
+      "en": "It is built on synthetic documents and measured on a 100-question evaluation set.",
+      "ko": "합성 데이터로 만들었고, 100문항 평가 세트로 측정합니다."
+    },
+    "repo": "fieldrag-v3",
+    "cta": { "en": "See the repository", "ko": "저장소 보기" }
+  },
   "ai": {
     "headline": { "en": "Agents that ask before they act", "ko": "실행 전에 먼저 묻는 에이전트" },
     "body": {

@@ -12,22 +12,36 @@ const LAYER_DIR = "assets/story/layers/";
 // Visible alpha bounds (fractions of the 16:9 frame, from inspect-alpha) and
 // the outward direction each cutout may travel (never inward, so cut edges stay offscreen).
 // pan: on portrait screens, which horizontal point of the frame sits at the viewport centre.
+// v3: six scenes. Boxes marked "placeholder" belong to stage A empty layers and are
+// re-measured with inspect-alpha when the stage B layers land.
 const SCENES = [
-  { id: "s1", span: [0, 0.24], pan: 0.5, mid: { box: [0, 0.629, 0.373, 1], dir: [-1, 1], tuck: 0.035 }, near: { box: [0.484, 0, 1, 0.558], dir: [1, -1], tuck: 0.09 } },
-  { id: "s2", span: [0.16, 0.48], pan: 0.33, mid: { box: [0, 0.661, 0.465, 1], dir: [-1, 1] }, near: { box: [0.697, 0, 1, 0.323], dir: [1, -1] } },
-  { id: "s3", span: [0.4, 0.72], pan: 0.7, mid: { box: [0.628, 0.616, 1, 1], dir: [1, 1], amp: 0.5 }, near: { box: [0, 0, 0.203, 1], dir: [-1, 0] } },
-  { id: "s4", span: [0.64, 0.92], pan: 0.4, mid: { box: [0, 0.719, 0.333, 1], dir: [-1, 1], amp: 0.5 }, near: { box: [0.515, 0, 1, 0.462], dir: [1, -1], tuck: 0.04 } },
-  { id: "s5", span: [0.86, 1], pan: 0.8, mid: { box: [0, 0.773, 0.449, 1], dir: [-1, 1] }, near: { box: [0, 0, 0.203, 1], dir: [-1, 0] } },
+  { id: "s1", span: [0, 0.2], pan: 0.5, mid: { box: [0, 0.629, 0.373, 1], dir: [-1, 1], tuck: 0.035 }, near: { box: [0.484, 0, 1, 0.558], dir: [1, -1], tuck: 0.09 } },
+  { id: "s2", span: [0.13, 0.4], pan: 0.33, mid: { box: [0, 0.661, 0.465, 1], dir: [-1, 1] }, near: { box: [0.697, 0, 1, 0.323], dir: [1, -1] } },
+  // near: flow cell at the bottom centre, covering the grey box painted on the plate (placeholder box)
+  { id: "s3", span: [0.33, 0.6], pan: 0.7, mid: { box: [0.628, 0.616, 1, 1], dir: [1, 1], amp: 0.5 }, near: { box: [0.3, 0.62, 0.6, 1], dir: [0, 1] } },
+  // new RAG scene: centred copy; near frames the edges (placeholder boxes)
+  { id: "s4", span: [0.53, 0.77], pan: 0.5, mid: { box: [0.55, 0.1, 1, 0.9], dir: [1, 0], amp: 0.5 }, near: { box: [0, 0, 1, 1], dir: [0, -1] } },
+  // mid: GPU card row bottom right, streams rising into the plate's graph (placeholder box)
+  { id: "s5", span: [0.71, 0.93], pan: 0.4, mid: { box: [0.55, 0.3, 1, 1], dir: [1, 1], amp: 0.5 }, near: { box: [0.515, 0, 1, 0.462], dir: [1, -1], tuck: 0.04 } },
+  { id: "s6", span: [0.88, 1], pan: 0.8, mid: { box: [0, 0.773, 0.449, 1], dir: [-1, 1] }, near: { box: [0, 0, 0.203, 1], dir: [-1, 0] } },
 ];
 
 // Transitions: the seam between abutting scenes is always hidden inside the wipe band's solid spine.
 // band = solid span of the wipe image along the travel axis (fractions of the frame).
+// Axes: down, left, down, left, up (never the same axis three times in a row).
 const TRANSITIONS = [
-  { from: 0, to: 1, start: 0.16, end: 0.24, axis: "down", wipe: "w1", band: [0.4296, 0.5764] },
-  { from: 1, to: 2, start: 0.4, end: 0.48, axis: "left", wipe: "w2", band: [0.3971, 0.6026] },
-  { from: 2, to: 3, start: 0.64, end: 0.72, axis: "down", wipe: "w3", band: [0.338, 0.6648] },
-  { from: 3, to: 4, start: 0.86, end: 0.92, axis: "up", wipe: "w4", band: [0.3338, 0.6657] },
+  { from: 0, to: 1, start: 0.13, end: 0.2, axis: "down", wipe: "w1", band: [0.4296, 0.5764] },
+  { from: 1, to: 2, start: 0.33, end: 0.4, axis: "left", wipe: "w2", band: [0.3971, 0.6026] },
+  { from: 2, to: 3, start: 0.53, end: 0.6, axis: "down", wipe: "w3", band: [0.338, 0.6648] },
+  { from: 3, to: 4, start: 0.71, end: 0.77, axis: "left", wipe: "w4", band: [0.3971, 0.6026] },
+  { from: 4, to: 5, start: 0.88, end: 0.93, axis: "up", wipe: "w5", band: [0.3338, 0.6657] },
 ];
+// Title fade and the ink switch follow the timeline instead of fixed numbers.
+const COVER_FADE = [0.075, 0.125];
+const LAST = TRANSITIONS[TRANSITIONS.length - 1];
+// data-ink flips a quarter of the way into the transition that brings in the finale (S6),
+// the same relative point as v2 (0.875 inside 0.86-0.92).
+const INK_AT = LAST.start + 0.25 * (LAST.end - LAST.start);
 
 const AMP = { zoom: 0.035, mid: 0.018, near: 0.045 };
 const POINTER = { scene: -4, mid: 7, near: 14 };
@@ -118,6 +132,12 @@ function renderCopy() {
     li.append(a, p);
     list.append(li);
   }
+
+  // S4 button: the address comes from data/repos.json at runtime; hidden if the repo is not listed.
+  const ragLink = document.getElementById("rag-link");
+  const ragRepo = byName.get(copy.rag?.repo);
+  if (ragRepo?.html_url) { ragLink.href = ragRepo.html_url; ragLink.hidden = false; }
+  else { ragLink.removeAttribute("href"); ragLink.hidden = true; }
 
   const c = content.contact;
   document.getElementById("email-link").href = `mailto:${c.email}`;
@@ -236,8 +256,8 @@ function render(p, force) {
       e[k].classList.toggle("off", x1 <= 0 || x0 >= vw || y1 <= 0 || y0 >= vh);
     }
     if (e.title) {
-      // cover stays fully readable until p = 0.09, then drifts up and fades before the first wipe
-      const f = smooth(0.09, 0.15, p);
+      // cover stays fully readable until COVER_FADE[0], then drifts up and fades before the first wipe
+      const f = smooth(COVER_FADE[0], COVER_FADE[1], p);
       e.title.style.opacity = String(1 - f);
       e.title.style.transform = REDUCED ? "translate(-50%, -50%)" : `translate(-50%, -50%) translateY(${-f * 9}dvh)`;
       e.copy.style.opacity = String(1 - f);
@@ -263,12 +283,12 @@ function render(p, force) {
   });
 
   const chrome = document.getElementById("chrome");
-  const show = p > 0.015;
+  const show = p > 0.0125;
   if (chrome.classList.contains("on") !== show || force) {
     chrome.classList.toggle("on", show);
     if (show) chrome.removeAttribute("inert"); else chrome.setAttribute("inert", "");
   }
-  document.body.dataset.ink = p > 0.875 ? "dark" : "light";
+  document.body.dataset.ink = p > INK_AT ? "dark" : "light";
 }
 
 /* ---------- scroll ---------- */

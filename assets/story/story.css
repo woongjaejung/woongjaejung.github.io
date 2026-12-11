@@ -21,7 +21,8 @@ html, body { margin: 0; background: var(--night); color: var(--ink-light); }
 body { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 html:lang(ko) body { word-break: keep-all; }
 
-#track { height: 900vh; width: 1px; }
+/* v3: six scenes on a track 6/5 of v2's, so each scene keeps its scroll length. */
+#track { height: 1080vh; width: 1px; }
 
 /* Stage */
 #stage { position: fixed; inset: 0; overflow: hidden; contain: strict; }
@@ -75,17 +76,23 @@ html:lang(ko) .copy h2 { font-family: "IBM Plex Sans KR", var(--sans); font-weig
 
 .copy-s2 { left: 7vw; top: 15dvh; width: min(36vw, 34rem); }
 .copy-s3 { right: 6vw; top: 17dvh; width: min(36vw, 34rem); }
-.copy-s4 { left: 6vw; top: 11dvh; width: min(42vw, 38rem); isolation: isolate; }
+/* v3 S4 (RAG): copy in the calm left half; the answer panel (mid) sits right, paper fragments (near) frame the edges. */
+.copy-s4 { left: 7vw; top: 17dvh; width: min(38vw, 34rem); isolation: isolate; }
 .copy-s4::before {
+  content: ""; position: absolute; z-index: -1; inset: -40% -30% -35% -40%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(9, 15, 22, 0.66), rgba(9, 15, 22, 0.55) 60%, rgba(9, 15, 22, 0.2) 85%, rgba(9, 15, 22, 0));
+}
+.copy-s5 { left: 6vw; top: 11dvh; width: min(42vw, 38rem); isolation: isolate; }
+.copy-s5::before {
   content: ""; position: absolute; z-index: -1; inset: -55% -55% -50% -75%;
   background: radial-gradient(closest-side, rgba(9, 15, 22, 0.76), rgba(9, 15, 22, 0.72) 55%, rgba(9, 15, 22, 0.45) 76%, rgba(9, 15, 22, 0.15) 90%, rgba(9, 15, 22, 0));
   pointer-events: none;
 }
 /* v2 finale plate is a dark data-centre hall with the helix on the right: light ink, copy in the open left sky. */
-.copy-s5 { left: 21vw; top: 13dvh; width: min(46vw, 42rem); text-align: left; }
-.copy-s5 h2 { color: var(--ink-light); }
-.copy-s5 p { color: var(--ink-light-soft); }
-.copy-s5 .row, .copy-s5 .views { justify-content: flex-start; }
+.copy-s6 { left: 21vw; top: 13dvh; width: min(46vw, 42rem); text-align: left; }
+.copy-s6 h2 { color: var(--ink-light); }
+.copy-s6 p { color: var(--ink-light-soft); }
+.copy-s6 .row, .copy-s6 .views { justify-content: flex-start; }
 
 /* Repo list */
 .repos { list-style: none; margin: 0.4em 0 1.1em; padding: 0; display: grid; gap: 0.7em; }
@@ -176,16 +183,16 @@ dialog::backdrop { background: rgba(6, 10, 13, 0.62); }
 
 /* Portrait and narrow screens */
 @media (max-aspect-ratio: 9/10) {
-  .copy-s2, .copy-s3, .copy-s4, .copy-s5 { left: 6vw; right: auto; width: 88vw; top: 13dvh; transform: none; }
-  .copy-s5 { text-align: left; }
-  .copy-s5 p { margin-left: 0; }
+  .copy-s2, .copy-s3, .copy-s4, .copy-s5, .copy-s6 { left: 6vw; right: auto; width: 88vw; top: 13dvh; transform: none; }
+  .copy-s6 { text-align: left; }
+  .copy-s6 p { margin-left: 0; }
   .row, .views { justify-content: flex-start; }
   .copy h2 { font-size: clamp(1.6rem, 7.4vw, 2.3rem); }
   .copy p { font-size: 0.98rem; }
-  .copy-s4::before { inset: -18% -12% -10% -12%; }
+  .copy-s4::before, .copy-s5::before { inset: -18% -12% -10% -12%; }
   /* Portrait crops pull the hero objects behind the copy: add the same soft feathered veil. */
-  .copy-s2, .copy-s3, .copy-s5 { isolation: isolate; }
-  .copy-s2::before, .copy-s3::before, .copy-s5::before {
+  .copy-s2, .copy-s3, .copy-s6 { isolation: isolate; }
+  .copy-s2::before, .copy-s3::before, .copy-s6::before {
     content: ""; position: absolute; z-index: -1; inset: -22% -14% -18% -14%; pointer-events: none;
     background: radial-gradient(closest-side, rgba(9, 15, 22, 0.72), rgba(9, 15, 22, 0.62) 60%, rgba(9, 15, 22, 0.25) 85%, rgba(9, 15, 22, 0));
   }

@@ -256,3 +256,81 @@ cumulative 46/70):
 - `w4`: circuit-board strip with heatsinks and teal traces (replaces the regraded concrete lintel).
 - `s5-near` stays the S3 rack-door edge (it matches the hall racks; no call spent).
 - `band` values in `TRANSITIONS` were re-measured with `inspect-alpha` (solid >85% span).
+
+## v3 six scenes (2026-12-11)
+
+Six scenes, five transitions. The new S4 tells the FieldRAG v3 story (an answer that
+carries its sources and declines when the documents do not support one). Copy facts for
+S4 come only from `data/content.json` `repo_overrides.fieldrag-v3.evidence` (README,
+checked 2026-12-11) and `data/repos.json`; the button address is read from
+`repos.json` at runtime and the button hides if the repo is not listed.
+
+| Scene | Copy key | z-scene | z-mid | z-near |
+|---|---|---|---|---|
+| S1 cover | `cover` | s1 (kept) | s1 (kept) | s1 (kept) |
+| S2 research | `research` | s2 (kept) | s2 (kept) | s2 (kept) |
+| S3 field | `field` | s3 (kept) | s3 (kept) | **new: flow cell, bottom centre over the grey box on the plate** |
+| S4 RAG (new) | `rag` | **new: document archive dissolving into a point cloud** | **new: retrieval beams into an answer panel with source tabs** | **new: paper fragments framing the edges** |
+| S5 AI engineering (was s4) | `ai` | s5 (was s4) | **new: four GPU cards, bottom right** | s5 (was s4) |
+| S6 finale (was s5) | `finale` | s6 (was s5) | **new: helix over rooftops, bottom left** | s6 (was s5, the S3 v2 rack door edge) |
+
+Files were renamed with `git mv` (s5 to s6 first, then s4 to s5). Replaced v2 originals
+(s3-near, old s4-mid, old s5-mid, w1-w4) are kept in `work/v2-replaced/` (not committed).
+
+### Timeline (scroll progress p)
+
+Track 1080vh (v2 900vh x 6/5), so a scene keeps the same scroll length as in v2.
+Rests are 0.13 to 0.14 of p (v2: 0.14 to 0.16 of a track 5/6 as long, so ~0.16 x 900 = 144vh
+then vs 0.13 to 0.14 x 1080 = 140 to 151vh now). Transitions are 0.07 (76vh, v2 72vh); the last one is 0.05 like v2's 0.06.
+
+| Window | Range | What happens |
+|---|---|---|
+| S1 cover rest | 0.00 - 0.13 | title readable until 0.075, fades out 0.075 - 0.125; chrome appears at p > 0.0125 |
+| T1 S1 to S2 | 0.13 - 0.20 | axis **down**, band w1 |
+| S2 research rest | 0.20 - 0.33 | |
+| T2 S2 to S3 | 0.33 - 0.40 | axis **left**, band w2 (vertical strip) |
+| S3 field rest | 0.40 - 0.53 | |
+| T3 S3 to S4 | 0.53 - 0.60 | axis **down**, band w3 |
+| S4 RAG rest | 0.60 - 0.71 | |
+| T4 S4 to S5 | 0.71 - 0.77 | axis **left**, band w4 (vertical strip) |
+| S5 AI rest | 0.77 - 0.88 | |
+| T5 S5 to S6 | 0.88 - 0.93 | axis **up**, band w5; `data-ink` flips at 0.8925 (a quarter into T5, the same relative point as v2's 0.875) |
+| S6 finale rest | 0.93 - 1.00 | |
+
+Axis order down, left, down, left, up: no axis three times in a row.
+
+QA stops (`work/qa.sh`): chapters `0.00,0.06,0.265,0.465,0.655,0.825,0.97`,
+transitions `0.13:0.20,0.33:0.40,0.53:0.60,0.71:0.77,0.88:0.93`,
+reduced motion `0.00,0.265,0.465,0.655,0.825,0.97`.
+
+### Wipe bands (stage B prompts fill the draft's brackets with these key colours)
+
+| Band | Between | Axis | Strip | From colour | To colour |
+|---|---|---|---|---|---|
+| w1 | S1 to S2 | down | horizontal, top to bottom | deep navy with an emerald and azure helix glow | deep navy with teal and magenta fluorescence |
+| w2 | S2 to S3 | left | vertical, left to right | deep navy with teal and magenta fluorescence | slate-blue data-centre navy with cool white light |
+| w3 | S3 to S4 | down | horizontal, top to bottom | slate-blue data-centre navy with cool white light | dark navy with a soft teal point-cloud glow |
+| w4 | S4 to S5 | left | vertical, left to right | dark navy with a soft teal point-cloud glow | deep navy with teal and amber circuit glow |
+| w5 | S5 to S6 | up | horizontal, top to bottom, flipped after generation | deep navy with teal and amber circuit glow | dusky sky blue fading into deep navy |
+
+T5 travels up (S6 enters from the top), so w5 is flipped vertically after generation
+to put the S6 colour on top.
+
+### Stage A placeholders (no generation calls; all replaced in stage B)
+
+- `s4-scene`: the AI plate (now `s5-scene`) blurred 14px, brightness 0.5, saturation 0.85 (`work/fill-v3a.mjs`, sharp).
+- `s3-near`, `s4-mid`, `s4-near`, `s5-mid`, `s6-mid`: fully transparent empty layers.
+- `w1`-`w3`: v2 bands kept. `w4`: v2 `w2` (vertical rack column, because T4 runs on the
+  horizontal axis). `w5`: v2 `w4` (circuit strip) colour-graded (hue -12, saturation 0.6, brightness 0.8).
+- `box` values of the new layers in `SCENES` are planned positions, re-measured with
+  `inspect-alpha` when the stage B layers land.
+
+### Stage B prompts
+
+`work/prompts.json` (not committed) holds the 곰박 draft subjects and the shared tail
+verbatim; each layer adds a position and empty-area lead and the existing guard sentence.
+Final prompt = lead + guard + subject + tail, assembled by `work/prompt-build.mjs`;
+`work/gen-v3.mjs` runs them (2 concurrent, stage B cap 20 calls, cumulative 66,
+stops on the first 4xx with no retry). Transparent layers and bands use
+`--background transparent --ref work/<scene>_scene_raw.png`; `s4_scene` is opaque.
+Generate `s4_scene` first, because `s4_mid`, `s4_near` and `w4` use it as their reference.
